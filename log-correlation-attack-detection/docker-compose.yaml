@@ -1,0 +1,11 @@
+services:
+  agent-env:
+    build: .
+    image: terminal-bench/log-correlation
+    container_name: task-log-correlation
+    working_dir: /app
+    volumes:
+      - .:/app
+    # Limits to prevent resource abuse
+    mem_limit: 1g
+    cpus: 1.0

@@ -1,0 +1,33 @@
+version: 1.0
+task_name: log-correlation-attack-detection
+difficulty: medium
+category: data-analysis
+
+description: |
+  You are a security engineer tasked with identifying malicious actors in a web server log.
+  
+  The log file is located at `server_access.log`.
+  
+  Your goal is to identify all IP addresses that meet the following specific criteria:
+  1. The IP accessed the endpoint `/admin`.
+  2. The server responded with a status code of `403`.
+  3. This action happened AT LEAST 3 times within any sliding 5-minute (300 seconds) window.
+  
+  Log Format:
+  `[TIMESTAMP_EPOCH] | IP_ADDRESS | METHOD | PATH | STATUS_CODE | USER_AGENT`
+  
+  Example Line:
+  `1709234001 | 192.168.1.55 | GET | /admin | 403 | Mozilla/5.0`
+  
+  Constraints:
+  - You must output the result to a JSON file named `suspicious_ips.json`.
+  - The JSON must contain a single list of strings: `["IP1", "IP2"]`.
+  - The list must be sorted in ascending order of the IP address string.
+  - Do not include IPs that hit the endpoint fewer than 3 times in a window, or IPs that received other status codes (like 200 or 404).
+
+resources:
+  - server_access.log
+
+success_criteria:
+  - The file `suspicious_ips.json` exists.
+  - The file contains the exact list of IPs matching the attack signature.
